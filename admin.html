@@ -323,6 +323,7 @@
                 <a href="#" id="admin-nav-customers"><i class="fas fa-users"></i> Customers</a>
                 <a href="#" id="admin-nav-reports"><i class="fas fa-chart-line"></i> Reports</a>
                 <a href="#" id="admin-nav-out-of-stock"><i class="fas fa-exclamation-triangle"></i> Out of Stock</a>
+                <a href="#" id="admin-nav-ads"><i class="fas fa-images"></i> Ads Slider</a>
             </nav>
         </aside>
 
@@ -724,6 +725,35 @@
                             <!-- Rendered by JS -->
                         </tbody>
                     </table>
+                </div>
+            </div>
+
+            <!-- Ads Slider Panel (Hidden by default) -->
+            <div id="admin-ads-panel" style="display: none;">
+                <h1 class="admin-page-title">Ads Slider Management</h1>
+                <div class="admin-card">
+                    <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Set the rotating ad images and titles for the homepage category banners.</p>
+                    <div id="ads-form-container" style="display: grid; gap: 1.25rem;">
+                        <div>
+                            <label style="font-weight:600; display:block; margin-bottom:0.4rem;">Large Banner (Left) - Slide 1 & 2 Image URLs (comma separated)</label>
+                            <input type="text" id="ad-large-imgs" placeholder="https://... , https://..." style="width:100%; padding:0.6rem; border:1px solid #cbd5e1; border-radius:4px;">
+                            <input type="text" id="ad-large-titles" placeholder="WOMEN'S SUMMER EDIT, LUXURY SEASON SALE" style="width:100%; padding:0.6rem; border:1px solid #cbd5e1; border-radius:4px; margin-top:0.5rem;">
+                        </div>
+                        <div>
+                            <label style="font-weight:600; display:block; margin-bottom:0.4rem;">Small Banner (Top Right) - Slide 1 & 2 Image URLs (comma separated)</label>
+                            <input type="text" id="ad-small1-imgs" placeholder="https://... , https://..." style="width:100%; padding:0.6rem; border:1px solid #cbd5e1; border-radius:4px;">
+                            <input type="text" id="ad-small1-titles" placeholder="MEN'S ESSENTIALS, TAILORED SUITS" style="width:100%; padding:0.6rem; border:1px solid #cbd5e1; border-radius:4px; margin-top:0.5rem;">
+                        </div>
+                        <div>
+                            <label style="font-weight:600; display:block; margin-bottom:0.4rem;">Small Banner (Bottom Right) - Slide 1 & 2 Image URLs (comma separated)</label>
+                            <input type="text" id="ad-small2-imgs" placeholder="https://... , https://..." style="width:100%; padding:0.6rem; border:1px solid #cbd5e1; border-radius:4px;">
+                            <input type="text" id="ad-small2-titles" placeholder="PREMIUM KNITS, LIMITED EDITION TEES" style="width:100%; padding:0.6rem; border:1px solid #cbd5e1; border-radius:4px; margin-top:0.5rem;">
+                        </div>
+                        <div>
+                            <button class="btn-primary" id="save-ads-btn" style="padding:0.75rem 1.5rem;">SAVE ADS SLIDER</button>
+                            <span id="ads-save-msg" style="margin-left:1rem; color:#10b981; font-weight:600;"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
 

@@ -726,11 +726,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const navCustomers = document.getElementById('admin-nav-customers');
         const navReports = document.getElementById('admin-nav-reports');
         const navOutOfStock = document.getElementById('admin-nav-out-of-stock');
+        const navAds = document.getElementById('admin-nav-ads');
         const productsPanel = document.getElementById('admin-products-panel');
         const ordersPanel = document.getElementById('admin-orders-panel');
         const customersPanel = document.getElementById('admin-customers-panel');
         const reportsPanel = document.getElementById('admin-reports-panel');
         const outOfStockPanel = document.getElementById('admin-out-of-stock-panel');
+        const adsPanel = document.getElementById('admin-ads-panel');
 
         if (navProducts && navOrders && navCustomers && navReports && productsPanel && ordersPanel && customersPanel && reportsPanel) {
             const clearTabs = () => {
@@ -739,11 +741,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 navCustomers.classList.remove('active');
                 navReports.classList.remove('active');
                 if (navOutOfStock) navOutOfStock.classList.remove('active');
+                if (navAds) navAds.classList.remove('active');
                 productsPanel.style.display = 'none';
                 ordersPanel.style.display = 'none';
                 customersPanel.style.display = 'none';
                 reportsPanel.style.display = 'none';
                 if (outOfStockPanel) outOfStockPanel.style.display = 'none';
+                if (adsPanel) adsPanel.style.display = 'none';
             };
 
             navProducts.addEventListener('click', (e) => {
@@ -845,6 +849,76 @@ document.addEventListener('DOMContentLoaded', () => {
                     navOutOfStock.classList.add('active');
                     outOfStockPanel.style.display = 'block';
                     renderAdminOutOfStock();
+                });
+            }
+
+            if (navAds && adsPanel) {
+                const loadAdminAds = async () => {
+                    try {
+                        const res = await fetch('/api/ads');
+                        const data = await res.json();
+                        if (data.ads) {
+                            if (data.ads.large) {
+                                document.getElementById('ad-large-imgs').value = (data.ads.large.imgs || []).join(', ');
+                                document.getElementById('ad-large-titles').value = (data.ads.large.titles || []).join(', ');
+                            }
+                            if (data.ads.small1) {
+                                document.getElementById('ad-small1-imgs').value = (data.ads.small1.imgs || []).join(', ');
+                                document.getElementById('ad-small1-titles').value = (data.ads.small1.titles || []).join(', ');
+                            }
+                            if (data.ads.small2) {
+                                document.getElementById('ad-small2-imgs').value = (data.ads.small2.imgs || []).join(', ');
+                                document.getElementById('ad-small2-titles').value = (data.ads.small2.titles || []).join(', ');
+                            }
+                        }
+                    } catch (e) { }
+                };
+
+                const saveAdsBtn = document.getElementById('save-ads-btn');
+                if (saveAdsBtn) {
+                    saveAdsBtn.addEventListener('click', async () => {
+                        const splitClean = (val) => val.split(',').map(s => s.trim()).filter(Boolean);
+                        const ads = {
+                            large: {
+                                imgs: splitClean(document.getElementById('ad-large-imgs').value),
+                                titles: splitClean(document.getElementById('ad-large-titles').value)
+                            },
+                            small1: {
+                                imgs: splitClean(document.getElementById('ad-small1-imgs').value),
+                                titles: splitClean(document.getElementById('ad-small1-titles').value)
+                            },
+                            small2: {
+                                imgs: splitClean(document.getElementById('ad-small2-imgs').value),
+                                titles: splitClean(document.getElementById('ad-small2-titles').value)
+                            }
+                        };
+                        try {
+                            const res = await fetch('/api/admin/ads', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'x-admin-token': localStorage.getItem('admin_token') || ''
+                                },
+                                body: JSON.stringify({ ads })
+                            });
+                            const msgEl = document.getElementById('ads-save-msg');
+                            if (res.ok) {
+                                if (msgEl) { msgEl.innerText = 'Saved!'; setTimeout(() => msgEl.innerText = '', 3000); }
+                            } else {
+                                alert('Failed to save ads.');
+                            }
+                        } catch (e) {
+                            alert('Error saving ads.');
+                        }
+                    });
+                }
+
+                navAds.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    clearTabs();
+                    navAds.classList.add('active');
+                    adsPanel.style.display = 'block';
+                    loadAdminAds();
                 });
             }
 
@@ -1295,10 +1369,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     window.dynamicProductsMap[p.id] = p;
                     // Only display product if it has stock > 0
                     if (p.stock > 0 && (allowedCategory === 'All' || p.category === allowedCategory)) {
+                        const isNew = p.created_at ? (Date.now() - new Date(p.created_at).getTime()) <= 5 * 24 * 60 * 60 * 1000 : false;
                         htmlToInject += `
                             <div class="product-card" data-product-id="${p.id}" data-category="${p.category}">
                                 <div class="product-img-wrap">
-                                    <span class="badge new" style="background-color: var(--accent-blue);">NEW</span>
+                                    ${isNew ? '<span class="badge new" style="background-color: var(--accent-blue);">NEW</span>' : ''}
                                     <button class="wishlist-btn"><i class="far fa-heart"></i></button>
                                     <img src="${p.img}" alt="${p.title}">
                                 </div>
@@ -1901,6 +1976,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 const reviewForm = document.getElementById('review-form');
 
                 if (modal && openBtn && closeBtn && reviewForm) {
+                    openBtn.style.display = 'none';
+                    const checkCanReview = async () => {
+                        const userStr = localStorage.getItem('moda_user');
+                        if (!userStr || !currentProduct.id) return;
+                        try {
+                            const user = JSON.parse(userStr);
+                            if (!user || !user.id) return;
+                            const res = await fetch(`/api/reviews/can-review/${currentProduct.id}?userId=${user.id}`);
+                            if (res.ok) {
+                                const data = await res.json();
+                                if (data.canReview) {
+                                    openBtn.style.display = 'inline-block';
+                                }
+                            }
+                        } catch (e) { }
+                    };
+                    checkCanReview();
+
                     openBtn.addEventListener('click', () => {
                         modal.style.display = 'flex';
                         const userStr = localStorage.getItem('moda_user');

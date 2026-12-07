@@ -39,7 +39,7 @@ const pool = new Pool({
     // ssl: {
     //     rejectUnauthorized: false
     // }
-    ssl: true
+    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false
 });
 
 pool.connect((err, client, release) => {
@@ -217,7 +217,7 @@ app.get('/api/products', async (req, res) => {
         } else {
             const result = await pool.query(`
                 SELECT id, title, price, category, brand,
-                       sizes, colors, stock
+                       sizes, colors, stock, created_at
                 FROM products
                 ORDER BY id DESC
             `);
@@ -314,6 +314,27 @@ app.put('/api/products/:id/stock', async (req, res) => {
 // ==========================================
 // REVIEWS API
 // ==========================================
+
+app.get('/api/reviews/can-review/:productId', async (req, res) => {
+    const { productId } = req.params;
+    const { userId } = req.query;
+    if (!userId) {
+        return res.json({ canReview: false });
+    }
+    try {
+        const { rows } = await pool.query(
+            "SELECT items FROM orders WHERE user_id = $1 AND status = 'Delivered'",
+            [userId]
+        );
+        const canReview = rows.some(row => {
+            const items = Array.isArray(row.items) ? row.items : [];
+            return items.some(item => String(item.product_id || item.id) === String(productId));
+        });
+        res.json({ canReview });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
 
 app.get('/api/reviews/:productId', async (req, res) => {
     try {
@@ -836,6 +857,35 @@ app.post('/api/settings/promo', (req, res) => {
         data.promoDiscount = promoDiscount;
         fs.writeFileSync(settingsPath, JSON.stringify(data), 'utf8');
         res.json({ success: true, promoCode, promoDiscount });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/ads', (req, res) => {
+    try {
+        const settingsPath = path.join(__dirname, 'settings.json');
+        let data = {};
+        if (fs.existsSync(settingsPath)) {
+            data = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+        }
+        res.json({ ads: data.ads || null });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/admin/ads', (req, res) => {
+    try {
+        const { ads } = req.body;
+        const settingsPath = path.join(__dirname, 'settings.json');
+        let data = {};
+        if (fs.existsSync(settingsPath)) {
+            data = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+        }
+        data.ads = ads;
+        fs.writeFileSync(settingsPath, JSON.stringify(data), 'utf8');
+        res.json({ success: true, ads });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }

@@ -85,7 +85,7 @@
     }
 
     .hero p {
-        font-size: 0.75rem;
+        font-size: 0.5rem;
         /* smaller size */
         line-height: 1.4;
         margin-bottom: 1.5rem;
@@ -344,47 +344,60 @@
     .order-card {
         margin-bottom: 1.5rem !important;
     }
+
     .order-header {
         padding: 0.8rem !important;
     }
+
     .order-id {
         font-size: 0.95rem !important;
     }
+
     .order-date {
         font-size: 0.75rem !important;
     }
+
     .order-status {
         padding: 0.25rem 0.6rem !important;
         font-size: 0.75rem !important;
     }
+
     .order-body {
         padding: 0.8rem !important;
     }
+
     .order-item {
         gap: 0.8rem !important;
         padding-bottom: 0.8rem !important;
     }
+
     .order-item-img {
         width: 60px !important;
         height: 80px !important;
     }
+
     .order-item-title {
         font-size: 0.85rem !important;
         margin-bottom: 0.2rem !important;
     }
+
     .order-item-meta {
         font-size: 0.7rem !important;
         margin-bottom: 0.3rem !important;
     }
+
     .order-item-price {
         font-size: 0.9rem !important;
     }
+
     .order-footer {
         padding: 0.8rem !important;
     }
+
     .order-total {
         font-size: 1rem !important;
     }
+
     .order-footer .btn-outline {
         padding: 0.5rem 1rem !important;
         font-size: 0.8rem !important;
@@ -879,15 +892,18 @@
     .form-grid-pdp {
         gap: 0.3rem 0.5rem !important;
     }
+
     .form-group-pdp {
         margin-bottom: 0.3rem !important;
         gap: 0.1rem !important;
     }
+
     .form-group-pdp label {
         font-size: 0.5rem !important;
         letter-spacing: 0 !important;
         margin-bottom: 0 !important;
     }
+
     .form-group-pdp input {
         padding: 0.35rem 0.4rem !important;
         font-size: 0.65rem !important;
@@ -895,21 +911,25 @@
         box-sizing: border-box !important;
         min-width: 0 !important;
     }
+
     .modal-section-title {
         font-size: 0.6rem !important;
         margin-bottom: 0.3rem !important;
         padding-bottom: 0.2rem !important;
         margin-top: 0.5rem !important;
     }
+
     #payment-form-step h2 {
         font-size: 1rem !important;
         margin-bottom: 0.1rem !important;
     }
+
     .modal-subtitle {
         font-size: 0.6rem !important;
         margin-bottom: 0.5rem !important;
         line-height: 1.2 !important;
     }
+
     .modal-pay-btn {
         padding: 0.6rem !important;
         font-size: 0.75rem !important;
@@ -1044,7 +1064,7 @@
         padding: 2rem 0 !important;
         overflow-y: auto !important;
     }
-    
+
     .modal-content {
         width: 85% !important;
         margin: auto !important;
@@ -1052,7 +1072,7 @@
         max-height: none !important;
         overflow: hidden !important;
     }
-    
+
     .close-modal-btn {
         top: 0.5rem !important;
         right: 0.5rem !important;
@@ -1064,29 +1084,36 @@
         padding: 2rem 0 !important;
         overflow-y: auto !important;
     }
+
     .tracking-modal-content {
         width: 85% !important;
         margin: auto !important;
         padding: 1.2rem !important;
     }
+
     .tracking-close {
         top: 0.5rem !important;
         right: 0.5rem !important;
         font-size: 1.2rem !important;
     }
+
     .tracking-step {
         margin-bottom: 1rem !important;
     }
+
     .tracking-step-title {
         font-size: 0.9rem !important;
     }
+
     .tracking-step-desc {
         font-size: 0.75rem !important;
     }
+
     #tracking-order-title {
         font-size: 1.2rem !important;
         margin-bottom: 0.2rem !important;
     }
+
     #tracking-order-id {
         font-size: 0.75rem !important;
     }
@@ -1412,7 +1439,7 @@
         text-overflow: ellipsis !important;
     }
 
-    #admin-stats-cards .admin-card > div {
+    #admin-stats-cards .admin-card>div {
         font-size: 1.25rem !important;
     }
 
@@ -1499,20 +1526,20 @@
     /* --- Products Table Card: Desktop-identical with scroll --- */
 
     /* Header: Title on top, Filters below on mobile (same content, just stacked) */
-    #admin-products-panel .admin-card > div[style*="justify-content: space-between"] {
+    #admin-products-panel .admin-card>div[style*="justify-content: space-between"] {
         display: flex !important;
         flex-wrap: wrap !important;
         gap: 0.75rem !important;
     }
 
-    #admin-products-panel .admin-card > div[style*="justify-content: space-between"] > h3 {
+    #admin-products-panel .admin-card>div[style*="justify-content: space-between"]>h3 {
         font-size: 1.05rem !important;
         width: 100% !important;
         margin-bottom: 0 !important;
     }
 
     /* Filters row: Section + Category stay side-by-side */
-    #admin-products-panel .admin-card > div[style*="justify-content: space-between"] > div {
+    #admin-products-panel .admin-card>div[style*="justify-content: space-between"]>div {
         display: flex !important;
         align-items: center !important;
         gap: 10px !important;
@@ -1520,19 +1547,19 @@
         width: 100% !important;
     }
 
-    #admin-products-panel .admin-card > div[style*="justify-content: space-between"] label {
+    #admin-products-panel .admin-card>div[style*="justify-content: space-between"] label {
         font-size: 0.72rem !important;
         white-space: nowrap !important;
     }
 
-    #admin-products-panel .admin-card > div[style*="justify-content: space-between"] select {
+    #admin-products-panel .admin-card>div[style*="justify-content: space-between"] select {
         padding: 0.35rem 0.5rem !important;
         font-size: 0.72rem !important;
         min-width: 60px !important;
     }
 
     /* Table scroll container - force horizontal scroll for all columns */
-    #admin-products-panel .admin-card > div[style*="max-height"] {
+    #admin-products-panel .admin-card>div[style*="max-height"] {
         overflow-x: auto !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch !important;
@@ -1615,7 +1642,7 @@
     }
 
     /* --- Customer Modal on mobile --- */
-    #customer-modal > div {
+    #customer-modal>div {
         width: 95% !important;
         padding: 1.25rem !important;
     }
@@ -1627,7 +1654,7 @@
     }
 
     /* Charts grid: stack to single column on mobile */
-    #admin-reports-panel > div[style*="grid-template-columns: repeat(auto-fit, minmax(400px"] {
+    #admin-reports-panel>div[style*="grid-template-columns: repeat(auto-fit, minmax(400px"] {
         grid-template-columns: 1fr !important;
         gap: 1rem !important;
     }
@@ -1696,5 +1723,52 @@
     /* Footer stack completely on extremely small screens */
     .footer-content {
         display: none !important;
+    }
+}
+
+/* Hero Mobile Optimization */
+@media (max-width: 768px) {
+    .hero {
+        height: 56vw;
+        min-height: 220px;
+        padding: 0.8rem 1rem;
+        background-size: cover;
+        background-position: center;
+        align-items: flex-start;
+    }
+
+    .hero::before {
+        background: linear-gradient(to right, rgba(21, 21, 21, 0.75) 0%, rgba(21, 21, 21, 0.25) 55%, rgba(21, 21, 21, 0) 100%);
+    }
+
+    .hero-content {
+        max-width: 56%;
+    }
+
+    .hero .badge {
+        font-size: 0.45rem;
+        padding: 0.15rem 0.4rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .hero h1 {
+        font-size: 0.9rem !important;
+        line-height: 1.05 !important;
+        margin-bottom: 0.2rem;
+    }
+
+    .hero p {
+        font-size: 0.65rem;
+        line-height: 1.2;
+        margin-bottom: 0.45rem;
+    }
+
+    .hero-buttons {
+        gap: 0.35rem;
+    }
+
+    .hero-buttons .btn {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.5rem;
     }
 }

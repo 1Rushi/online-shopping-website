@@ -1,13 +1,13 @@
 /* CSS reset and base variables */
 :root {
-    --primary-color: #000000;
-    --secondary-color: #333333;
-    --text-color: #4a4a4a;
-    --text-light: #888888;
-    --bg-color: #ffffff;
-    --bg-light: #f9f9f9;
-    --accent-blue: #2b59ff;
-    --border-color: #e5e5e5;
+    --primary-color: #151515;
+    --secondary-color: #2c2c2c;
+    --text-color: #3a3a3a;
+    --text-light: #7a736a;
+    --bg-color: #F7F3ED;
+    --bg-light: #F7F3ED;
+    --accent-blue: #C6A56B;
+    --border-color: #e2dacd;
 
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
@@ -281,6 +281,10 @@ h6 {
     line-height: 1.1;
     margin-bottom: 1.5rem;
     letter-spacing: 1px;
+    background: linear-gradient(135deg, #E2BD8D 0%, #C99A68 50%, #A87850 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .hero p {
@@ -455,23 +459,25 @@ h6 {
 }
 
 .product-card {
-    border: 1px solid #e2e8f0;
+    border: 1px solid #d9cbb8;
     border-radius: 8px;
     padding: 0.75rem;
-    background-color: #fff;
+    background-color: #F7F3ED;
     transition: all 0.3s ease;
     min-width: 0;
 }
 
 .product-card:hover {
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-    border-color: #cbd5e1;
+    box-shadow: 0 12px 24px rgba(21, 21, 21, 0.12);
+    border-color: #C6A56B;
     transform: translateY(-4px);
 }
 
 .product-img-wrap {
     position: relative;
-    background: #f7f7f7;
+    background: #EFE9DF;
+    border-radius: 4px;
+    overflow: hidden;
     margin-bottom: 1rem;
     aspect-ratio: 3/4;
 }

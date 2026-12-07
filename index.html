@@ -46,19 +46,19 @@
                 <span>Account</span>
             </a>
         </div>
-        
+
     </header>
     <main>
         <!-- Hero Section -->
-        <section class="hero" style="background-image: url('image/pexels-rachel-claire-5531542.jpg');">
+        <section class="hero" style="background-image: url('image/Luxury\ Black-and-Gold\ Moda\ Homepage.png');">
             <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
                 <div class="badge" data-aos="fade-down" data-aos-delay="200">NEW SEASON ARRIVALS</div>
                 <h1 data-aos="zoom-in" data-aos-delay="400">THE ART OF<br>MODERN<br>UTILITY</h1>
                 <p data-aos="fade-up" data-aos-delay="600">Refined silhouettes and premium textiles engineered <br>for
                     the contemporary landscape. Discover our latest <br>curated collection.</p>
                 <div class="hero-buttons" data-aos="fade-up" data-aos-delay="800">
-                    <a href="#" class="btn btn-primary">SHOP WOMEN'S</a>
-                    <a href="#" class="btn btn-secondary">SHOP MEN'S</a>
+                    <a href="womens.html" class="btn btn-primary">SHOP WOMEN'S</a>
+                    <a href="mens.html" class="btn btn-secondary">SHOP MEN'S</a>
                 </div>
             </div>
         </section>
@@ -70,7 +70,7 @@
                 data-aos="fade-right" data-aos-duration="1000">
                 <div class="category-info">
                     <h3>WOMEN'S SUMMER EDIT</h3>
-                    <a href="#">THE DAILY ESSENTIALS</a>
+                    <a href="womens.html">THE DAILY ESSENTIALS</a>
                 </div>
             </div>
             <div class="category-small-wrapper">
@@ -79,7 +79,7 @@
                     data-aos="fade-left" data-aos-duration="1000" data-aos-delay="100">
                     <div class="category-info">
                         <h3>MEN'S ESSENTIALS</h3>
-                        <a href="#">SHOP NOW</a>
+                        <a href="mens.html">SHOP NOW</a>
                     </div>
                 </div>
                 <div class="category-small"
@@ -87,7 +87,7 @@
                     data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
                     <div class="category-info">
                         <h3>PREMIUM KNITS</h3>
-                        <a href="#">DISCOVER</a>
+                        <a href="all-products.html">DISCOVER</a>
                     </div>
                 </div>
             </div>
@@ -221,10 +221,75 @@
     <script>
         AOS.init({
             once: true,
-            offset: 50
+            offset: 0,
+            disable: false
         });
     </script>
     <script src="script.js?v=3"></script>
+    <script>
+        (async function () {
+            const largeCard = document.querySelector('.category-large');
+            const smallCards = document.querySelectorAll('.category-small');
+            if (!largeCard || smallCards.length < 2) return;
+
+            let largeSlides = [
+                { img: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80', title: "WOMEN'S SUMMER EDIT", linkText: 'THE DAILY ESSENTIALS', href: 'womens.html' },
+                { img: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80', title: 'LUXURY SEASON SALE', linkText: 'UP TO 30% OFF', href: 'womens.html' }
+            ];
+            let small1Slides = [
+                { img: 'https://images.unsplash.com/photo-1490367532201-b9bc1dc483f6?auto=format&fit=crop&w=600&q=80', title: "MEN'S ESSENTIALS", linkText: 'SHOP NOW', href: 'mens.html' },
+                { img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80', title: 'TAILORED SUITS', linkText: 'VIEW EDIT', href: 'mens.html' }
+            ];
+            let small2Slides = [
+                { img: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80', title: 'PREMIUM KNITS', linkText: 'DISCOVER', href: 'all-products.html' },
+                { img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80', title: 'LIMITED EDITION TEES', linkText: 'SHOP NOW', href: 'all-products.html' }
+            ];
+
+            try {
+                const res = await fetch('/api/ads');
+                const data = await res.json();
+                if (data.ads) {
+                    const buildSlides = (cfg, fallbackHref, fallbackLink) => {
+                        if (!cfg || !cfg.imgs || cfg.imgs.length === 0) return null;
+                        return cfg.imgs.map((img, i) => ({
+                            img,
+                            title: (cfg.titles && cfg.titles[i]) ? cfg.titles[i] : '',
+                            linkText: fallbackLink,
+                            href: fallbackHref
+                        }));
+                    };
+                    largeSlides = buildSlides(data.ads.large, 'womens.html', 'THE DAILY ESSENTIALS') || largeSlides;
+                    small1Slides = buildSlides(data.ads.small1, 'mens.html', 'SHOP NOW') || small1Slides;
+                    small2Slides = buildSlides(data.ads.small2, 'all-products.html', 'DISCOVER') || small2Slides;
+                }
+            } catch (e) { }
+
+            [largeCard, smallCards[0], smallCards[1]].forEach(el => {
+                el.style.transition = 'background-image 0.8s ease-in-out';
+            });
+
+            const applySlide = (el, slides, idx) => {
+                const s = slides[idx % slides.length];
+                el.style.backgroundImage = `url('${s.img}')`;
+                const h3 = el.querySelector('h3');
+                const a = el.querySelector('a');
+                if (h3 && s.title) h3.innerText = s.title;
+                if (a) { a.innerText = s.linkText; a.href = s.href; }
+            };
+
+            let idx = 0;
+            applySlide(largeCard, largeSlides, 0);
+            applySlide(smallCards[0], small1Slides, 0);
+            applySlide(smallCards[1], small2Slides, 0);
+
+            setInterval(() => {
+                idx++;
+                applySlide(largeCard, largeSlides, idx);
+                applySlide(smallCards[0], small1Slides, idx);
+                applySlide(smallCards[1], small2Slides, idx);
+            }, 4000);
+        })();
+    </script>
 </body>
 
 </html>
