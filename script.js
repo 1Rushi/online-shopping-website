@@ -591,10 +591,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const navOrders = document.getElementById('admin-nav-orders');
         const navCustomers = document.getElementById('admin-nav-customers');
         const navReports = document.getElementById('admin-nav-reports');
+        const navOutOfStock = document.getElementById('admin-nav-out-of-stock');
         const productsPanel = document.getElementById('admin-products-panel');
         const ordersPanel = document.getElementById('admin-orders-panel');
         const customersPanel = document.getElementById('admin-customers-panel');
         const reportsPanel = document.getElementById('admin-reports-panel');
+        const outOfStockPanel = document.getElementById('admin-out-of-stock-panel');
 
         if (navProducts && navOrders && navCustomers && navReports && productsPanel && ordersPanel && customersPanel && reportsPanel) {
             const clearTabs = () => {
@@ -602,10 +604,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 navOrders.classList.remove('active');
                 navCustomers.classList.remove('active');
                 navReports.classList.remove('active');
+                if (navOutOfStock) navOutOfStock.classList.remove('active');
                 productsPanel.style.display = 'none';
                 ordersPanel.style.display = 'none';
                 customersPanel.style.display = 'none';
                 reportsPanel.style.display = 'none';
+                if (outOfStockPanel) outOfStockPanel.style.display = 'none';
             };
 
             navProducts.addEventListener('click', (e) => {
@@ -639,6 +643,76 @@ document.addEventListener('DOMContentLoaded', () => {
                 reportsPanel.style.display = 'block';
                 renderAdminReports();
             });
+
+            if (navOutOfStock && outOfStockPanel) {
+                const renderAdminOutOfStock = async () => {
+                    const tbody = document.getElementById('admin-out-of-stock-table');
+                    if (!tbody) return;
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Loading...</td></tr>';
+                    try {
+                        const res = await fetch('http://localhost:3000/api/products?admin=true', {
+                            headers: { 'x-admin-token': localStorage.getItem('admin_token') || '' }
+                        });
+                        const products = await res.json();
+                        const outOfStock = (Array.isArray(products) ? products : []).filter(p => Number(p.stock) <= 0);
+                        if (outOfStock.length === 0) {
+                            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#10b981; padding: 2rem;">All products are in stock!</td></tr>';
+                            return;
+                        }
+                        tbody.innerHTML = outOfStock.map(p => `
+                            <tr>
+                                <td><img src="${p.img || ''}" alt="${p.title}" style="width:48px;height:48px;object-fit:cover;border-radius:4px;"></td>
+                                <td><strong>${p.title}</strong><br><span style="font-size:0.8rem;color:#64748b;">${p.brand || ''}</span></td>
+                                <td>${p.category || '-'}</td>
+                                <td>₹${Number(p.price).toFixed(2)}</td>
+                                <td><span style="color:#ef4444;font-weight:600;">0 (Out of Stock)</span></td>
+                                <td>
+                                    <div style="display:flex;gap:0.5rem;align-items:center;">
+                                        <input type="number" id="restock-qty-${p.id}" min="1" value="10" style="width:70px;padding:0.35rem;border:1px solid #cbd5e1;border-radius:4px;">
+                                        <button class="btn-primary" style="padding:0.4rem 0.8rem;font-size:0.8rem;" onclick="window.restockProduct(${p.id})">Restock</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `).join('');
+                    } catch (err) {
+                        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#ef4444;">Error loading out of stock products.</td></tr>';
+                    }
+                };
+
+                window.restockProduct = async (id) => {
+                    const input = document.getElementById(`restock-qty-${id}`);
+                    const stock = input ? parseInt(input.value, 10) : 0;
+                    if (!stock || stock <= 0) {
+                        alert('Please enter a valid stock quantity.');
+                        return;
+                    }
+                    try {
+                        const res = await fetch(`http://localhost:3000/api/products/${id}/stock`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'x-admin-token': localStorage.getItem('admin_token') || ''
+                            },
+                            body: JSON.stringify({ stock })
+                        });
+                        if (res.ok) {
+                            renderAdminOutOfStock();
+                        } else {
+                            alert('Failed to update stock.');
+                        }
+                    } catch (e) {
+                        alert('Error updating stock.');
+                    }
+                };
+
+                navOutOfStock.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    clearTabs();
+                    navOutOfStock.classList.add('active');
+                    outOfStockPanel.style.display = 'block';
+                    renderAdminOutOfStock();
+                });
+            }
 
             // Set default tab on load
             clearTabs();
@@ -1349,7 +1423,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (titleEl) titleEl.innerText = currentProduct.title;
 
                 const priceEl = document.querySelector('.product-detail-price');
-                if (priceEl) priceEl.innerText = '₹' + currentProduct.price.toFixed(2);
+                if (priceEl) priceEl.innerText = '₹' + Number(currentProduct.price).toFixed(2);
 
                 const descriptionEl = document.getElementById('product-description');
                 if (descriptionEl && currentProduct.description) {
@@ -2041,7 +2115,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         paymentFormStep.style.display = 'none';
                         paymentSuccessStep.style.display = 'block';
                     } else {
-                        alert('Error processing order. Please try again.');
+                        const errData = await res.json().catch(() => ({}));
+                        alert(errData.error || 'Error processing order. Please try again.');
                     }
                 } catch (err) {
                     console.error(err);
@@ -2083,7 +2158,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="brand">${item.brand}</div>
                             <h4 class="title">${item.title}</h4>
                             <div class="price-wrap">
-                                <span class="price">₹${item.price.toFixed(2)}</span>
+                                <span class="price">₹${Number(item.price).toFixed(2)}</span>
                             </div>
                         </div>
                     </div>
@@ -2171,7 +2246,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 }
                                 let html = '';
                                 orders.forEach(order => {
-                                    const formattedTotal = '₹' + order.total_price.toFixed(2);
+                                    const formattedTotal = '₹' + Number(order.total_price).toFixed(2);
                                     html += `
                                         <div class="order-card">
                                             <div class="order-header">
@@ -2197,7 +2272,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                             </div>
                                             <div class="order-footer">
                                                 <span class="order-total">Total: ${formattedTotal}</span>
-                                                <button class="btn-outline" onclick="trackPackage(${order.id}, '${order.status}')">Track Package</button>
+                                                <button class="btn-outline" onclick="trackPackage(${order.id}, '${order.status}', '${(order.shipping_date || '').replace(/'/g, "\\'")}')">Track Package</button>
                                             </div>
                                         </div>
                                     `;
@@ -2206,7 +2281,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                                 // Define trackPackage if not defined
                                 if (!window.trackPackage) {
-                                    window.trackPackage = (orderId, status) => {
+                                    window.trackPackage = (orderId, status, shippingDate) => {
                                         const modal = document.getElementById('tracking-modal');
                                         const title = document.getElementById('tracking-order-title');
                                         const idText = document.getElementById('tracking-order-id');
@@ -2235,7 +2310,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                                 </div>
                                                 <div class="tracking-step ${status === 'Delivered' ? 'delivered' : ''}">
                                                     <div class="tracking-step-title">Delivered</div>
-                                                    <div class="tracking-step-desc">${status === 'Delivered' ? 'Your package has been delivered! 🎉' : 'Pending'}</div>
+                                                    <div class="tracking-step-desc">${status === 'Delivered' ? 'Your package has been delivered! 🎉' : (shippingDate ? 'Expected: ' + shippingDate : 'Pending')}</div>
                                                 </div>
                                             `;
                                             timeline.innerHTML = timelineHtml;

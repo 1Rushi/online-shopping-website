@@ -10,6 +10,7 @@ const PORT = 3000;
 // Middleware
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
+app.use(express.static(__dirname));
 
 // Admin Authentication Middleware
 const adminAuth = (req, res, next) => {
@@ -256,7 +257,7 @@ app.post('/api/orders', async (req, res) => {
     }
 
     const shipDate = new Date();
-    shipDate.setDate(shipDate.getDate() + 3);
+    shipDate.setDate(shipDate.getDate() + 5);
     const shipping_date = shipDate.toLocaleDateString('en-US', {
         weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
     });
@@ -274,7 +275,10 @@ app.post('/api/orders', async (req, res) => {
             }
             
             // Lock row for update to prevent overselling
-            const productRes = await pool.query('SELECT * FROM products WHERE id = $1 FOR UPDATE', [prodId]);
+            let productRes = await pool.query('SELECT * FROM products WHERE id = $1 FOR UPDATE', [prodId]);
+            if (productRes.rows.length === 0 && item.title) {
+                productRes = await pool.query('SELECT * FROM products WHERE title = $1 FOR UPDATE', [item.title]);
+            }
             if (productRes.rows.length === 0) {
                 throw new Error(`Product not found.`);
             }

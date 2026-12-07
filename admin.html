@@ -322,6 +322,7 @@
                 <a href="#" id="admin-nav-orders"><i class="fas fa-shopping-cart"></i> Orders</a>
                 <a href="#" id="admin-nav-customers"><i class="fas fa-users"></i> Customers</a>
                 <a href="#" id="admin-nav-reports"><i class="fas fa-chart-line"></i> Reports</a>
+                <a href="#" id="admin-nav-out-of-stock"><i class="fas fa-exclamation-triangle"></i> Out of Stock</a>
             </nav>
         </aside>
 
@@ -694,6 +695,29 @@
                             </tr>
                         </thead>
                         <tbody id="reports-monthly-table" style="font-size: 0.95rem; color: #1e293b;">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Out of Stock Panel (Hidden by default) -->
+            <div id="admin-out-of-stock-panel" style="display: none;">
+                <h1 class="admin-page-title">Out of Stock Products</h1>
+                <div class="admin-card">
+                    <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Products with 0 stock remaining. Update stock below to make them available again.</p>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Quick Restock</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-out-of-stock-table">
                             <!-- Rendered by JS -->
                         </tbody>
                     </table>

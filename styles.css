@@ -238,7 +238,8 @@ h6 {
 .hero {
     height: 85vh;
     background-size: cover;
-    background-position: center;
+    background-position: center top;
+    background-repeat: no-repeat;
     position: relative;
     display: flex;
     align-items: center;
@@ -344,7 +345,8 @@ h6 {
 .category-large {
     flex: 2;
     background-size: cover;
-    background-position: center;
+    background-position: center top;
+    background-repeat: no-repeat;
     position: relative;
     display: flex;
     align-items: flex-end;
@@ -361,7 +363,8 @@ h6 {
 .category-small {
     flex: 1;
     background-size: cover;
-    background-position: center;
+    background-position: center top;
+    background-repeat: no-repeat;
     position: relative;
     display: flex;
     align-items: flex-end;
@@ -481,8 +484,7 @@ h6 {
 
 .badge {
     position: absolute;
-    top: 10px;
-    left: 10px;
+    top: -15px;
     padding: 0.2rem 0.5rem;
     font-size: 0.6rem;
     font-weight: 700;
